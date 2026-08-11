@@ -2385,14 +2385,18 @@ var scramble_444 = (function(Cnk, circle) {
 					cnSwaps.push(i);
 				}
 			}
+			console.log("edSwaps", edSwaps)
 			var ctPerm = mathlib.rndPerm(ctSwaps.length);
 			for (var i = 0; i < ctSwaps.length; i++) {
 				cc.center.ct[ctSwaps[i]] = centerFacelet[ctSwaps[ctPerm[i]]] >> 4;
 			}
 			var edPerm = mathlib.rndPerm(edSwaps.length);
+			console.log("edPerm", edPerm)
 			for (var i = 0; i < edSwaps.length; i++) {
 				cc.edge.ep[edSwaps[i]] = edSwaps[edPerm[i]];
+				//cc.edge.ep[edSwaps[(i+4)%edSwaps.length]] = edSwaps[(edPerm[i]+4)%edSwaps.length]
 			}
+			console.log("cc.edge.ep", cc.edge.ep)
 			var cnPerm = mathlib.rndPerm(cnSwaps.length);
 			var coSum = 24;
 			for (var i = 0; i < cnSwaps.length; i++) {
@@ -2423,6 +2427,8 @@ var scramble_444 = (function(Cnk, circle) {
 		}
 		DEBUG && console.log('[scramble 444] Scramble to state:');
 		DEBUG && printState(facelet);
+		console.log('[scramble 444] Scramble to state:');
+		printState(facelet);
 		searcher.c = new FullCube_3;
 		var chk = $fromFacelet(searcher.c, facelet);
 		if (chk != 0) {
@@ -2456,6 +2462,7 @@ var scramble_444 = (function(Cnk, circle) {
 	}
 
 	function getPartialScramble(ctMask, edMask, cnMask, neut) {
+		console.log(edMask.toString(2))
 		return genFacelet(partialSolvedState(ctMask, edMask, cnMask, neut));
 	}
 
@@ -2492,6 +2499,11 @@ var scramble_444 = (function(Cnk, circle) {
 
 	function getLastLayerScramble(type, length, cases, neut) {
 		return getPartialScramble(0x000000, 0x0f00f0, 0xf0, neut);
+	}
+
+	function getOLLScramble(type, length, cases, neut) {
+		//return getPartialScramble(0x000000, 0x0f00f0, 0xf0, neut);
+		return getPartialScramble(0x000000, 0b000000000000000001010000, 0xf0, neut);
 	}
 
 	function getCenterUDSolvedScramble(type, length, cases, neut) {
@@ -3065,6 +3077,7 @@ var scramble_444 = (function(Cnk, circle) {
 		('444edo', getEdgeOnlyScramble)
 		('444cto', getCenterOnlyScramble)
 		('444ll', getLastLayerScramble)
+		('444oll', getOLLScramble)
 		('444ell', getELLScramble)
 		('444ctud', getCenterUDSolvedScramble)
 		('444ctrl', getCenterRLSolvedScramble)
